@@ -23,9 +23,9 @@ The 24 KiB budget covers the join index and its bucket array. Arrow batches, out
 The container includes Linux `perf`. On a host with access to hardware counters, run:
 
 ~~~sh
-docker compose run --rm check perf stat -e cycles,instructions,cache-misses -- build/columnar batch out/even/dimension.parquet out/even/fact.parquet
+docker compose run --rm check perf stat -e task-clock,cycles,instructions,cache-misses -- build/columnar batch out/even/dimension.parquet out/even/fact.parquet
 ~~~
 
-The recorded run used Docker Desktop on an i7-14700F. The container could not access the hardware performance counters. Reported wall times come from a monotonic clock, and peak RSS is the query process's Linux `VmHWM`.
+The recorded run used Docker Desktop on an i7-14700F. With the container-permitted perf session, Linux reported task-clock time but marked cycles, instructions and cache misses unsupported. The chart uses wall time from a monotonic clock and peak RSS from the query process's Linux `VmHWM`. [Perf sample](results/perf.csv).
 
 Built with C++20, Apache Arrow and Parquet. [Arrow RecordBatch](https://arrow.apache.org/docs/cpp/tables.html).

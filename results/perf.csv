@@ -1,0 +1,7 @@
+fixture,mode,task_clock_ms,cycles,instructions,cache_misses
+even,row,56.36,unsupported,unsupported,unsupported
+even,batch,39.90,unsupported,unsupported,unsupported
+even,spill,27.38,unsupported,unsupported,unsupported
+skew,row,199.89,unsupported,unsupported,unsupported
+skew,batch,135.17,unsupported,unsupported,unsupported
+skew,spill,119.16,unsupported,unsupported,unsupported
