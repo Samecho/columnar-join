@@ -16,7 +16,6 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
-#include <sys/resource.h>
 #include <vector>
 
 namespace {
@@ -296,6 +295,16 @@ size_t number(std::string_view text) {
     return value;
 }
 
+uint64_t peak_rss_kib() {
+    std::ifstream status("/proc/self/status");
+    for (std::string line; std::getline(status, line); ) {
+        if (line.starts_with("VmHWM:")) {
+            return std::stoull(line.substr(6));
+        }
+    }
+    throw std::runtime_error("could not measure peak RSS");
+}
+
 void print(const Groups& groups) {
     std::cout << "grp,count_all,count_amount,sum_amount\n";
     for (const auto& [group, count] : groups) {
@@ -341,11 +350,7 @@ int run(int argc, char** argv) {
         fact.visit(scalar, true, [&](const Row& row) { add_matches(index, row, groups); });
     }
     auto ms = std::chrono::duration<double, std::milli>(Clock::now() - started).count();
-    struct rusage usage{};
-    if (getrusage(RUSAGE_SELF, &usage) != 0) {
-        throw std::runtime_error("could not measure peak RSS");
-    }
-    std::cerr << "{\"elapsed_ms\":" << ms << ",\"peak_rss_kib\":" << usage.ru_maxrss
+    std::cerr << "{\"elapsed_ms\":" << ms << ",\"peak_rss_kib\":" << peak_rss_kib()
               << ",\"index_bytes\":" << index.allocated_bytes() << ",\"spill_bytes\":" << stats.written
               << ",\"probe_passes\":" << stats.probe_passes << "}\n";
     print(groups);
