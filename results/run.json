@@ -1,0 +1,155 @@
+{
+  "spill_budget_bytes": 24576,
+  "cases": {
+    "even": {
+      "groups": 129,
+      "join_rows": 174305,
+      "modes": {
+        "row": [
+          {
+            "elapsed_ms": 56.3865,
+            "peak_rss_kib": 33644,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          },
+          {
+            "elapsed_ms": 63.1362,
+            "peak_rss_kib": 34112,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          },
+          {
+            "elapsed_ms": 125.032,
+            "peak_rss_kib": 33920,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          }
+        ],
+        "batch": [
+          {
+            "elapsed_ms": 20.366,
+            "peak_rss_kib": 33604,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          },
+          {
+            "elapsed_ms": 144.92,
+            "peak_rss_kib": 33688,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          },
+          {
+            "elapsed_ms": 25.3512,
+            "peak_rss_kib": 33768,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          }
+        ],
+        "spill": [
+          {
+            "elapsed_ms": 97.9679,
+            "peak_rss_kib": 32656,
+            "index_bytes": 24552,
+            "spill_bytes": 2986704,
+            "probe_passes": 48
+          },
+          {
+            "elapsed_ms": 25.6351,
+            "peak_rss_kib": 32452,
+            "index_bytes": 24552,
+            "spill_bytes": 2986704,
+            "probe_passes": 48
+          },
+          {
+            "elapsed_ms": 67.3774,
+            "peak_rss_kib": 32992,
+            "index_bytes": 24552,
+            "spill_bytes": 2986704,
+            "probe_passes": 48
+          }
+        ]
+      }
+    },
+    "skew": {
+      "groups": 129,
+      "join_rows": 13711793,
+      "modes": {
+        "row": [
+          {
+            "elapsed_ms": 188.356,
+            "peak_rss_kib": 34144,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          },
+          {
+            "elapsed_ms": 153.82,
+            "peak_rss_kib": 33728,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          },
+          {
+            "elapsed_ms": 155.596,
+            "peak_rss_kib": 33508,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          }
+        ],
+        "batch": [
+          {
+            "elapsed_ms": 129.712,
+            "peak_rss_kib": 33244,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          },
+          {
+            "elapsed_ms": 134.946,
+            "peak_rss_kib": 33668,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          },
+          {
+            "elapsed_ms": 145.903,
+            "peak_rss_kib": 33712,
+            "index_bytes": 1080000,
+            "spill_bytes": 0,
+            "probe_passes": 0
+          }
+        ],
+        "spill": [
+          {
+            "elapsed_ms": 342.298,
+            "peak_rss_kib": 32976,
+            "index_bytes": 24552,
+            "spill_bytes": 2986704,
+            "probe_passes": 53
+          },
+          {
+            "elapsed_ms": 118.769,
+            "peak_rss_kib": 32524,
+            "index_bytes": 24552,
+            "spill_bytes": 2986704,
+            "probe_passes": 53
+          },
+          {
+            "elapsed_ms": 116.753,
+            "peak_rss_kib": 32460,
+            "index_bytes": 24552,
+            "spill_bytes": 2986704,
+            "probe_passes": 53
+          }
+        ]
+      }
+    }
+  }
+}
